@@ -1,0 +1,59 @@
+// M1Spec's C4 schema for this repository's model.c4. Written by M1Spec: changes here are not read back.
+//
+// Every element carries metadata { id '<M1Spec id>' } - what M1Spec knows it by. Lists in metadata are JSON.
+specification {
+  // A logical zone: where systems run. metadata { platform '<software platform>' }
+  element zone {
+    style {
+      border dotted
+      opacity 10%
+    }
+  }
+  // A technology of a zone - a managed service, a compute or data platform: metadata { ref '<catalog>/<technology>' }.
+  // Inside another platform, it runs inside it.
+  element platform {
+    style {
+      color slate
+    }
+  }
+  // A software system. metadata { source 'domain-language' } for a domain language's actor, 'lego' for one added
+  // from the catalog. Inside a zone it runs there; inside a platform, it runs on it.
+  element system
+  // A database: a system of the catalog that holds data.
+  element database {
+    style {
+      shape cylinder
+    }
+  }
+  // A container of a system, and a component of a container. metadata { libraries '[...]' } are what it is built with.
+  element container
+  element component {
+    style {
+      color sky
+    }
+  }
+  // A person: a domain language's human actor.
+  element user {
+    style {
+      shape person
+      color indigo
+    }
+  }
+  // Production code inside a component: a file, a folder, a class or function. metadata { paths '[...]' }
+  element code {
+    style {
+      shape rectangle
+      color muted
+    }
+  }
+  // A resource group of a zone. Its members say metadata { resourceGroup '<id>' }.
+  element resourceGroup {
+    style {
+      border dashed
+    }
+  }
+  // A software platform of the project's catalog. metadata { iconName '<iconify slug>' }
+  element softwarePlatform
+  // An architecture template applied to the architecture. metadata { elements '[...]' } are the elements it made.
+  element template
+}
